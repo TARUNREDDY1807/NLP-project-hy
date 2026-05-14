@@ -1,0 +1,10 @@
+text,sentiment
+"I love this product! It's amazing.",positive
+"This is the worst experience ever.",negative
+"The weather is okay today.",neutral
+"Great service and friendly staff.",positive
+"I hate waiting in long lines.",negative
+"It's neither good nor bad.",neutral
+"Excellent quality and fast delivery.",positive
+"Terrible customer support.",negative
+"Nothing special about it.",neutral

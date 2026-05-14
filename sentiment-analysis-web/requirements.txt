@@ -1,0 +1,8 @@
+Flask
+nltk
+scikit-learn
+pandas
+matplotlib
+plotly
+joblib
+requests

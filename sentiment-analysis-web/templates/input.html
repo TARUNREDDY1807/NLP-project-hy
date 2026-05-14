@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Input - SentimentAI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-brain me-2"></i>SentimentAI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/input">
+                            <i class="fas fa-pen me-1"></i>Analyze
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            <i class="fas fa-chart-bar me-1"></i>Dashboard
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section" style="padding: 4rem 0 2rem;">
+        <div class="container">
+            <h1 class="hero-title" style="font-size: 2.5rem;">Analyze Sentiment</h1>
+            <p class="hero-subtitle">Enter your text below to discover the sentiment behind the words</p>
+        </div>
+    </section>
+
+    <section class="py-4">
+        <div class="container">
+            <div class="input-container">
+                <div class="input-card">
+                    <form method="POST" id="sentimentForm">
+                        <div class="mb-4">
+                            <label for="text" class="form-label">
+                                <i class="fas fa-comment-dots me-2"></i>Enter Your Text
+                            </label>
+                            
+                            <div class="sample-texts">
+                                <span style="color: var(--text-secondary); font-size: 0.9rem;">Try:</span>
+                                <button type="button" class="sample-btn" onclick="setSampleText('I love this product! It works perfectly and exceeded my expectations.')">
+                                    Positive
+                                </button>
+                                <button type="button" class="sample-btn" onclick="setSampleText('This is terrible. Worst purchase ever. Complete waste of money.')">
+                                    Negative
+                                </button>
+                                <button type="button" class="sample-btn" onclick="setSampleText('The product arrived today. It looks okay but I haven\'t tried it yet.')">
+                                    Neutral
+                                </button>
+                            </div>
+                            
+                            <textarea 
+                                class="form-control" 
+                                id="text" 
+                                name="text" 
+                                rows="5" 
+                                placeholder="Enter a tweet, review, or any text you want to analyze..."
+                                required
+                                oninput="updateCharCount()"
+                            ></textarea>
+                            
+                            <div class="char-count">
+                                <span id="charCount">0</span> characters
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100" id="analyzeBtn">
+                            <i class="fas fa-search me-2"></i>Analyze Sentiment
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p><i class="fas fa-brain me-2"></i>SentimentAI - Powered by NLP & Machine Learning</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function updateCharCount() {
+            const textArea = document.getElementById('text');
+            const charCount = document.getElementById('charCount');
+            charCount.textContent = textArea.value.length;
+        }
+
+        function setSampleText(text) {
+            const textArea = document.getElementById('text');
+            textArea.value = text;
+            updateCharCount();
+            textArea.focus();
+        }
+
+        // Form submission loading state
+        document.getElementById('sentimentForm').addEventListener('submit', function() {
+            const btn = document.getElementById('analyzeBtn');
+            btn.innerHTML = '<span class="loading"></span>Analyzing...';
+            btn.disabled = true;
+        });
+    </script>
+</body>
+</html>
+

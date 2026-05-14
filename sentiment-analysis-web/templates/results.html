@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results - SentimentAI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-brain me-2"></i>SentimentAI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/input">
+                            <i class="fas fa-pen me-1"></i>Analyze
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            <i class="fas fa-chart-bar me-1"></i>Dashboard
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section" style="padding: 4rem 0 2rem;">
+        <div class="container">
+            <a href="/input" class="back-btn">
+                <i class="fas fa-arrow-left"></i>Back to Input
+            </a>
+            <h1 class="hero-title" style="font-size: 2.5rem;">Analysis Results</h1>
+            <p class="hero-subtitle">Here's what we found in your text</p>
+        </div>
+    </section>
+
+    <section class="py-4">
+        <div class="container">
+            <div class="results-container">
+                <!-- Original Text -->
+                <div class="result-section">
+                    <h3><i class="fas fa-quote-left"></i>Original Text</h3>
+                    <p class="result-content">{{ original }}</p>
+                </div>
+
+                <!-- Cleaned Text -->
+                <div class="result-section">
+                    <h3><i class="fas fa-broom"></i>Cleaned Text</h3>
+                    <p class="result-content">{{ cleaned }}</p>
+                </div>
+
+                <!-- Tokens -->
+                <div class="result-section">
+                    <h3><i class="fas fa-tags"></i>Extracted Tokens</h3>
+                    <div class="tokens-container">
+                        {% for token in tokens %}
+                        <span class="token">{{ token }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Sentiment Predictions -->
+                <div class="result-section">
+                    <h3><i class="fas fa-heart"></i>Sentiment Prediction</h3>
+                    <div class="row g-4 mt-2">
+                        <div class="col-md-6">
+                            <div class="prediction-card">
+                                <h4><i class="fas fa-robot me-2"></i>Naive Bayes</h4>
+                                <span class="sentiment 
+                                    {% if pred_nb|lower == 'positive' %}positive
+                                    {% elif pred_nb|lower == 'negative' %}negative
+                                    {% else %}neutral{% endif %}">
+                                    {% if pred_nb|lower == 'positive' %}
+                                        <i class="fas fa-smile-beam"></i> Positive
+                                    {% elif pred_nb|lower == 'negative' %}
+                                        <i class="fas fa-frown"></i> Negative
+                                    {% else %}
+                                        <i class="fas fa-meh"></i> Neutral
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="prediction-card">
+                                <h4><i class="fas fa-brain me-2"></i>Logistic Regression</h4>
+                                <span class="sentiment 
+                                    {% if pred_lr|lower == 'positive' %}positive
+                                    {% elif pred_lr|lower == 'negative' %}negative
+                                    {% else %}neutral{% endif %}">
+                                    {% if pred_lr|lower == 'positive' %}
+                                        <i class="fas fa-smile-beam"></i> Positive
+                                    {% elif pred_lr|lower == 'negative' %}
+                                        <i class="fas fa-frown"></i> Negative
+                                    {% else %}
+                                        <i class="fas fa-meh"></i> Neutral
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analyze Another Button -->
+                <div class="text-center mt-4">
+                    <a href="/input" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>Analyze Another Text
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p><i class="fas fa-brain me-2"></i>SentimentAI - Powered by NLP & Machine Learning</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
